@@ -1,0 +1,15 @@
+.git
+.vs
+.env
+.env.*
+!.env.example
+bin
+obj
+artifacts
+node_modules
+**/bin
+**/obj
+**/node_modules
+*.user
+*.suo
+*.Backup.tmp

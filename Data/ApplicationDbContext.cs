@@ -54,7 +54,7 @@ namespace EShop.Data
             modelBuilder.Entity<Order>()
                 .HasIndex(o => o.PaymentReference)
                 .IsUnique()
-                .HasFilter("[PaymentReference] IS NOT NULL");
+                .HasFilter("\"PaymentReference\" IS NOT NULL");
         }
     }
 }
