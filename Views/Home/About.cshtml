@@ -1,0 +1,93 @@
+﻿@{
+    ViewData["Title"] = "About Us";
+}
+
+<section class="bg-orange-950 px-6 py-24 text-center text-white">
+    <div class="mx-auto max-w-4xl">
+        <p class="mb-4 font-semibold uppercase tracking-widest text-orange-400">
+            Get to know us
+        </p>
+
+        <h1 class="mb-6 text-4xl font-extrabold md:text-6xl">
+            About Our Store
+        </h1>
+
+        <p class="mx-auto max-w-2xl text-lg leading-8 text-orange-100">
+            Welcome to E-Shop, your convenient destination for quality products
+            at great prices. We make online shopping simple, reliable and enjoyable.
+        </p>
+    </div>
+</section>
+
+<section class="px-6 py-20">
+    <div class="mx-auto grid max-w-7xl gap-12 md:grid-cols-2 md:items-center">
+        <div>
+            <p class="mb-3 font-bold uppercase tracking-wider text-orange-600">
+                Who we are
+            </p>
+
+            <h2 class="mb-6 text-3xl font-bold text-gray-900">
+                Making shopping easier for everyone
+            </h2>
+
+            <p class="mb-5 leading-8 text-gray-600">
+                E-Shop is an online shopping platform created to make it easier
+                for customers to discover and purchase products from the comfort
+                of their homes.
+            </p>
+
+            <p class="leading-8 text-gray-600">
+                We believe shopping should be straightforward. That is why we
+                focus on an easy-to-use shopping experience, clear product
+                information and convenient ordering.
+            </p>
+        </div>
+
+        <div class="rounded-3xl bg-orange-100 p-10">
+            <div class="rounded-2xl bg-white p-8 shadow-sm">
+                <h3 class="mb-4 text-2xl font-bold text-gray-900">
+                    Why shop with us?
+                </h3>
+
+                <div class="space-y-5">
+                    <div>
+                        <h4 class="font-bold text-orange-700">Quality Products</h4>
+                        <p class="text-sm leading-6 text-gray-600">
+                            Explore products selected for our customers.
+                        </p>
+                    </div>
+
+                    <div>
+                        <h4 class="font-bold text-orange-700">Easy Shopping</h4>
+                        <p class="text-sm leading-6 text-gray-600">
+                            Browse categories and find what you need easily.
+                        </p>
+                    </div>
+
+                    <div>
+                        <h4 class="font-bold text-orange-700">Customer Support</h4>
+                        <p class="text-sm leading-6 text-gray-600">
+                            Contact us whenever you need assistance.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="bg-gray-50 px-6 py-16 text-center">
+    <h2 class="mb-4 text-3xl font-bold text-gray-900">
+        Ready to start shopping?
+    </h2>
+
+    <p class="mb-8 text-gray-600">
+        Explore our collection and find something you love.
+    </p>
+
+    <a asp-controller="Product"
+       asp-action="Index"
+       class="inline-block rounded-lg bg-orange-600 px-8 py-4 font-bold text-white transition hover:bg-orange-700">
+        Explore Products
+    </a>
+</section>

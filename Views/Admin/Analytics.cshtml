@@ -1,0 +1,221 @@
+﻿@model EShop.Models.AdminDashboardViewModel
+
+@{
+    ViewData["Title"] = "Store Analytics";
+}
+
+<div class="mx-auto max-w-7xl px-4 py-10">
+
+    <div class="mb-8 flex flex-wrap items-center justify-between gap-4">
+        <div>
+            <h1 class="text-3xl font-bold text-gray-900">
+                Store Analytics
+            </h1>
+            <p class="mt-2 text-gray-500">
+                Monitor your store's sales and performance.
+            </p>
+        </div>
+
+        <a asp-action="Index"
+           class="rounded-lg bg-gray-900 px-5 py-3 font-semibold text-white hover:bg-gray-700">
+            Back to Orders
+        </a>
+    </div>
+
+    <!-- SUMMARY CARDS -->
+    <div class="grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+
+        <div class="rounded-xl bg-white p-6 shadow">
+            <p class="text-gray-500">Total Orders</p>
+            <h2 class="mt-2 text-3xl font-bold">@Model.TotalOrders</h2>
+        </div>
+
+        <div class="rounded-xl bg-white p-6 shadow">
+            <p class="text-gray-500">Total Revenue</p>
+            <h2 class="mt-2 text-2xl font-bold text-green-600">
+                ₦@Model.TotalRevenue.ToString("N2")
+            </h2>
+        </div>
+
+        <div class="rounded-xl bg-white p-6 shadow">
+            <p class="text-gray-500">This Month</p>
+            <h2 class="mt-2 text-2xl font-bold">
+                ₦@Model.MonthlyRevenue.ToString("N2")
+            </h2>
+        </div>
+
+        <div class="rounded-xl bg-white p-6 shadow">
+            <p class="text-gray-500">Total Products</p>
+            <h2 class="mt-2 text-3xl font-bold">@Model.TotalProducts</h2>
+        </div>
+
+        <div class="rounded-xl bg-white p-6 shadow">
+            <p class="text-gray-500">Pending Orders</p>
+            <h2 class="mt-2 text-3xl font-bold text-yellow-600">
+                @Model.PendingOrders
+            </h2>
+        </div>
+
+        <div class="rounded-xl bg-white p-6 shadow">
+            <p class="text-gray-500">Processing Orders</p>
+            <h2 class="mt-2 text-3xl font-bold text-blue-600">
+                @Model.ProcessingOrders
+            </h2>
+        </div>
+
+        <div class="rounded-xl bg-white p-6 shadow">
+            <p class="text-gray-500">Delivered Orders</p>
+            <h2 class="mt-2 text-3xl font-bold text-green-600">
+                @Model.DeliveredOrders
+            </h2>
+        </div>
+
+        <div class="rounded-xl bg-white p-6 shadow">
+            <p class="text-gray-500">Low Stock Products</p>
+            <h2 class="mt-2 text-3xl font-bold text-red-600">
+                @Model.LowStockProducts
+            </h2>
+        </div>
+
+    </div>
+
+    <!-- MONTHLY SALES -->
+    <div class="mt-10 rounded-xl bg-white p-6 shadow">
+
+        <h2 class="mb-6 text-xl font-bold">
+            Monthly Revenue — @DateTime.UtcNow.Year
+        </h2>
+
+        <div class="space-y-5">
+
+            @{
+                var maxRevenue = Model.MonthlySales.Any()
+                    ? Model.MonthlySales.Max(x => x.Revenue)
+                    : 0;
+            }
+
+            @foreach (var month in Model.MonthlySales)
+            {
+                var width = maxRevenue > 0
+                    ? (double)(month.Revenue / maxRevenue) * 100
+                    : 0;
+
+                <div>
+                    <div class="mb-1 flex justify-between text-sm">
+                        <span class="font-semibold">@month.Month</span>
+                        <span>₦@month.Revenue.ToString("N2")</span>
+                    </div>
+
+                    <div class="h-3 overflow-hidden rounded-full bg-gray-100">
+                        <div class="h-full rounded-full bg-orange-500"
+                             style="width: @width.ToString("F2", System.Globalization.CultureInfo.InvariantCulture)%">
+                        </div>
+                    </div>
+                </div>
+            }
+
+        </div>
+    </div>
+
+    <!-- BEST SELLING PRODUCTS -->
+    <div class="mt-10 overflow-x-auto rounded-xl bg-white shadow">
+
+        <h2 class="p-6 text-xl font-bold">
+            Best-Selling Products
+        </h2>
+
+        <table class="w-full text-left">
+            <thead class="bg-gray-100">
+                <tr>
+                    <th class="p-4">Product</th>
+                    <th class="p-4">Quantity Sold</th>
+                    <th class="p-4">Revenue</th>
+                </tr>
+            </thead>
+
+            <tbody class="divide-y">
+                @foreach (var product in Model.BestSellingProducts)
+                {
+                    <tr>
+                        <td class="p-4 font-semibold">
+                            @product.ProductName
+                        </td>
+
+                        <td class="p-4">
+                            @product.QuantitySold
+                        </td>
+
+                        <td class="p-4">
+                            ₦@product.Revenue.ToString("N2")
+                        </td>
+                    </tr>
+                }
+
+                @if (!Model.BestSellingProducts.Any())
+                {
+                    <tr>
+                        <td colspan="3"
+                            class="p-6 text-center text-gray-500">
+                            No paid sales available yet.
+                        </td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+
+    </div>
+
+    <!-- LOW STOCK -->
+    <div class="mt-10 overflow-x-auto rounded-xl bg-white shadow">
+
+        <h2 class="p-6 text-xl font-bold text-red-600">
+            Low Stock Alerts
+        </h2>
+
+        <table class="w-full text-left">
+            <thead class="bg-gray-100">
+                <tr>
+                    <th class="p-4">Product</th>
+                    <th class="p-4">Available Stock</th>
+                    <th class="p-4">Action</th>
+                </tr>
+            </thead>
+
+            <tbody class="divide-y">
+                @foreach (var product in Model.LowStockItems)
+                {
+                    <tr>
+                        <td class="p-4 font-semibold">
+                            @product.Name
+                        </td>
+
+                        <td class="p-4 font-bold text-red-600">
+                            @product.Stock
+                        </td>
+
+                        <td class="p-4">
+                            <a asp-controller="Product"
+                               asp-action="Edit"
+                               asp-route-id="@product.Id"
+                               class="font-semibold text-orange-600 hover:underline">
+                                Restock Product
+                            </a>
+                        </td>
+                    </tr>
+                }
+
+                @if (!Model.LowStockItems.Any())
+                {
+                    <tr>
+                        <td colspan="3"
+                            class="p-6 text-center text-gray-500">
+                            All products have sufficient stock.
+                        </td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+
+    </div>
+
+</div>

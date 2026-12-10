@@ -1,0 +1,192 @@
+﻿
+@model EShop.Models.Order
+
+@{
+    ViewData["Title"] = "Order Details";
+}
+
+<div class="mx-auto max-w-5xl px-4 py-10">
+
+    <a asp-action="Index"
+       class="mb-6 inline-block font-semibold text-orange-600 hover:underline">
+        ← Back to Dashboard
+    </a>
+
+    <div class="mb-6 flex flex-wrap items-center justify-between gap-4">
+        <div>
+            <h1 class="text-3xl font-bold">Order Details</h1>
+            <p class="mt-2 text-gray-500">
+                Order: @Model.OrderNumber
+            </p>
+        </div>
+
+        <span class="rounded-lg bg-gray-100 px-4 py-2 font-semibold">
+            @Model.Status
+        </span>
+    </div>
+
+    @if (TempData["AdminMessage"] != null)
+    {
+        <div class="mb-6 rounded-lg bg-orange-50 p-4 text-orange-800">
+            @TempData["AdminMessage"]
+        </div>
+    }
+
+    <div class="mb-6 grid gap-6 md:grid-cols-2">
+
+        <div class="rounded-xl bg-white p-6 shadow">
+            <h2 class="mb-4 text-xl font-bold">Customer Information</h2>
+
+            <p><strong>Name:</strong> @Model.CustomerName</p>
+            <p class="mt-2"><strong>Email:</strong> @Model.Email</p>
+            <p class="mt-2"><strong>Phone:</strong> @Model.PhoneNumber</p>
+            <p class="mt-2"><strong>Address:</strong> @Model.DeliveryAddress</p>
+            <p class="mt-2"><strong>City:</strong> @Model.City</p>
+        </div>
+
+        <div class="rounded-xl bg-white p-6 shadow">
+            <h2 class="mb-4 text-xl font-bold">Payment Information</h2>
+
+            <p><strong>Method:</strong> @Model.PaymentMethod</p>
+            <p class="mt-2"><strong>Payment Status:</strong> @Model.PaymentStatus</p>
+            <p class="mt-2"><strong>Reference:</strong> @(Model.PaymentReference ?? "Not available")</p>
+            <p class="mt-2">
+                <strong>Paid At:</strong>
+                @(Model.PaidAt?.ToLocalTime().ToString("dd MMM yyyy, hh:mm tt") ?? "Not paid")
+            </p>
+        </div>
+
+    </div>
+
+    <div class="overflow-x-auto rounded-xl bg-white shadow">
+        <h2 class="p-6 text-xl font-bold">Ordered Products</h2>
+
+        <table class="w-full text-left">
+            <thead class="bg-gray-100">
+                <tr>
+                    <th class="p-4">Product</th>
+                    <th class="p-4">Unit Price</th>
+                    <th class="p-4">Quantity</th>
+                    <th class="p-4">Subtotal</th>
+                </tr>
+            </thead>
+
+            <tbody class="divide-y">
+                @foreach (var item in Model.Items)
+                {
+                    <tr>
+                        <td class="p-4">@item.ProductName</td>
+                        <td class="p-4">₦@item.UnitPrice.ToString("N2")</td>
+                        <td class="p-4">@item.Quantity</td>
+                        <td class="p-4">₦@item.Subtotal.ToString("N2")</td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+
+        <div class="p-6 text-right text-xl font-bold">
+            Total: ₦@Model.TotalAmount.ToString("N2")
+        </div>
+    </div>
+
+    @if (Model.PaymentMethod == "WhatsApp" &&
+         Model.Status == "Awaiting WhatsApp Confirmation")
+    {
+        <form asp-action="ConfirmWhatsApp"
+              asp-route-id="@Model.Id"
+              method="post"
+              class="mt-6">
+
+            @Html.AntiForgeryToken()
+
+            <button type="submit"
+                    onclick="return confirm('Confirm this WhatsApp order and deduct the products from stock?')"
+                    class="rounded-lg bg-green-600 px-6 py-3 font-bold text-white hover:bg-green-700">
+                Confirm WhatsApp Order
+            </button>
+        </form>
+    }
+    
+    <div class="mt-8 grid gap-6 md:grid-cols-2">
+
+        <!-- UPDATE ORDER STATUS -->
+        <div class="rounded-xl bg-white p-6 shadow">
+
+            <h2 class="mb-4 text-xl font-bold">
+                Update Order Status
+            </h2>
+
+            <form asp-action="UpdateOrderStatus"
+                  method="post">
+
+                @Html.AntiForgeryToken()
+
+                <input type="hidden" name="id"
+                       value="@Model.Id" />
+
+                <select name="newStatus"
+                        class="mb-4 w-full rounded-lg border border-gray-300 px-4 py-3">
+
+                    <option value="Processing">Processing</option>
+                    <option value="Shipped">Shipped</option>
+                    <option value="Delivered">Delivered</option>
+                    <option value="Cancelled">Cancelled</option>
+
+                </select>
+
+                <button type="submit"
+                        class="w-full rounded-lg bg-blue-600 px-5 py-3 font-bold text-white hover:bg-blue-700">
+                    Update Status
+                </button>
+
+            </form>
+
+        </div>
+
+        <!-- MANUAL PAYMENT -->
+        <div class="rounded-xl bg-white p-6 shadow">
+
+            <h2 class="mb-4 text-xl font-bold">
+                Manual Payment
+            </h2>
+
+            <p class="mb-4 text-sm text-gray-500">
+                Use this after confirming that the customer has actually paid.
+            </p>
+
+            @if (Model.PaymentMethod == "WhatsApp" &&
+                 Model.PaymentStatus != "Paid")
+            {
+                <form asp-action="RecordManualPayment"
+                      asp-route-id="@Model.Id"
+                      method="post">
+
+                    @Html.AntiForgeryToken()
+
+                    <button type="submit"
+                            onclick="return confirm('Have you verified that this customer has paid?')"
+                            class="w-full rounded-lg bg-green-600 px-5 py-3 font-bold text-white hover:bg-green-700">
+                        Confirm Payment Received
+                    </button>
+
+                </form>
+            }
+            else if (Model.PaymentStatus == "Paid")
+            {
+                <p class="font-semibold text-green-600">
+                    Payment has been recorded.
+                </p>
+            }
+            else
+            {
+                <p class="text-gray-500">
+                    Manual payment confirmation is only available for WhatsApp orders.
+                </p>
+            }
+
+        </div>
+
+    </div>
+
+
+</div>

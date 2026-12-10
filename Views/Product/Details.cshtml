@@ -1,0 +1,108 @@
+﻿@model EShop.Models.Product
+
+@{
+    ViewData["Title"] = "Product Details";
+}
+
+<div class="min-h-screen bg-gray-50 px-6 py-12">
+
+    <div class="mx-auto max-w-4xl">
+
+        <a asp-action="Index"
+           class="mb-6 inline-block text-orange-600 hover:underline">
+            ← Back to Products
+        </a>
+
+        <div class="overflow-hidden rounded-2xl bg-white shadow-sm">
+
+            @if (!string.IsNullOrWhiteSpace(Model.ImageUrl))
+            {
+                <img src="@Model.ImageUrl"
+                     alt="@Model.Name"
+                     class="h-80 w-full object-cover" />
+            }
+
+            <div class="p-8">
+
+                <p class="text-sm font-semibold tracking-wider text-orange-600 uppercase">
+                    @(Model.Category?.Name ?? "Uncategorized")
+                </p>
+
+                <h1 class="mt-3 text-3xl font-bold text-gray-900">
+                    @Model.Name
+                </h1>
+
+                <p class="mt-5 leading-7 text-gray-600">
+                    @Model.Description
+                </p>
+
+                <div class="mt-8 flex flex-wrap items-center justify-between gap-5">
+
+                    <div>
+                        <p class="text-sm text-gray-500">Price</p>
+
+                        <p class="text-3xl font-bold text-orange-600">
+                            ₦@Model.Price.ToString("N2")
+                        </p>
+                    </div>
+
+                    <div>
+                        <p class="text-sm text-gray-500">Available stock</p>
+
+                        <p class="text-xl font-semibold text-gray-900">
+                            @Model.Stock
+                        </p>
+                    </div>
+
+                </div>
+
+                <div class="mt-8 flex flex-wrap gap-4">
+
+                    @if (Model.Stock > 0)
+                    {
+                        <form asp-controller="Cart"
+                              asp-action="Add"
+                              method="post"
+                              class="flex flex-wrap items-center gap-3">
+
+                            @Html.AntiForgeryToken()
+
+                            <input type="hidden"
+                                   name="productId"
+                                   value="@Model.Id" />
+
+                            <input type="number"
+                                   name="quantity"
+                                   value="1"
+                                   min="1"
+                                   max="@Model.Stock"
+                                   class="w-20 rounded-lg border border-gray-300 px-3 py-3" />
+
+                            <button type="submit"
+                                    class="rounded-lg bg-orange-600 px-6 py-3 font-semibold text-white hover:bg-orange-700">
+                                Add to Cart
+                            </button>
+
+                        </form>
+                    }
+                    else
+                    {
+                        <span class="rounded-lg bg-red-100 px-6 py-3 font-semibold text-red-600">
+                            Out of Stock
+                        </span>
+                    }
+
+                    <a asp-action="Index"
+                       class="rounded-lg border border-gray-300 px-6 py-3 hover:bg-gray-100">
+                        Back
+                    </a>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>

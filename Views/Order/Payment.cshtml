@@ -1,0 +1,113 @@
+﻿@model EShop.Models.Order
+
+@{
+    ViewData["Title"] = "Complete Your Order";
+}
+
+<section class="min-h-screen bg-gray-50 px-4 py-12 sm:px-6">
+    <div class="mx-auto max-w-3xl rounded-2xl bg-white p-6 shadow-sm sm:p-10">
+
+        <h1 class="text-3xl font-bold text-gray-900">
+            Complete Your Order
+        </h1>
+
+        <p class="mt-2 text-gray-500">
+            Your order has been saved. Continue using your selected method.
+        </p>
+
+        @if (TempData["PaymentError"] != null)
+        {
+            <div class="mt-6 rounded-lg bg-red-50 p-4 text-sm text-red-700">
+                @TempData["PaymentError"]
+            </div>
+        }
+
+        <div class="mt-8 rounded-xl bg-gray-50 p-5">
+            <p class="text-sm text-gray-500">Order Number</p>
+            <p class="mt-1 font-bold text-orange-600">
+                @Model.OrderNumber
+            </p>
+
+            <div class="mt-5 flex justify-between">
+                <span class="font-semibold text-gray-700">Order Total</span>
+                <span class="text-xl font-bold text-orange-600">
+                    ₦@Model.TotalAmount.ToString("N2")
+                </span>
+            </div>
+        </div>
+
+        <div class="mt-8">
+            <h2 class="text-xl font-bold text-gray-900">
+                Selected Payment Method
+            </h2>
+
+            @if (Model.PaymentMethod == "Paystack")
+            {
+                <div class="mt-5 rounded-xl border border-gray-200 p-5">
+                    <h3 class="font-bold text-gray-900">
+                        Pay securely with Paystack
+                    </h3>
+
+                    <p class="mt-2 text-sm text-gray-500">
+                        You will be redirected to Paystack to complete your payment.
+                    </p>
+
+                    <form asp-controller="Order"
+                          asp-action="InitializePaystack"
+                          method="post"
+                          class="mt-5">
+
+                        @Html.AntiForgeryToken()
+
+                        <input type="hidden"
+                               name="orderNumber"
+                               value="@Model.OrderNumber" />
+
+                        <button type="submit"
+                                class="w-full rounded-lg bg-orange-600 px-6 py-4 font-bold text-white transition hover:bg-orange-700">
+                            Pay ₦@Model.TotalAmount.ToString("N2") with Paystack
+                        </button>
+                    </form>
+                </div>
+            }
+            else if (Model.PaymentMethod == "WhatsApp")
+            {
+                <div class="mt-5 rounded-xl border border-gray-200 p-5">
+                    <h3 class="font-bold text-gray-900">
+                        Complete your order on WhatsApp
+                    </h3>
+
+                    <p class="mt-2 text-sm text-gray-500">
+                        We will prepare a message containing your order number,
+                        products, quantities, delivery information and total.
+                    </p>
+
+                    <form asp-controller="Order"
+                          asp-action="SendToWhatsApp"
+                          method="post"
+                          class="mt-5">
+
+                        @Html.AntiForgeryToken()
+
+                        <input type="hidden"
+                               name="orderNumber"
+                               value="@Model.OrderNumber" />
+
+                        <button type="submit"
+                                class="w-full rounded-lg bg-green-600 px-6 py-4 font-bold text-white transition hover:bg-green-700">
+                            <i class="fa-brands fa-whatsapp mr-2"></i>
+                            Continue to WhatsApp
+                        </button>
+                    </form>
+                </div>
+            }
+        </div>
+
+        <a asp-controller="Home"
+           asp-action="Index"
+           class="mt-6 block text-center font-semibold text-gray-500 hover:text-orange-600">
+            Continue Shopping
+        </a>
+
+    </div>
+</section>

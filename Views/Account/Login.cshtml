@@ -1,0 +1,67 @@
+﻿
+@model EShop.Models.LoginViewModel
+
+@{
+    ViewData["Title"] = "Admin Login";
+}
+
+<div class="flex min-h-[75vh] items-center justify-center px-4">
+    <div class="w-full max-w-md rounded-2xl bg-white p-8 shadow-xl">
+
+        <h1 class="mb-2 text-center text-3xl font-bold text-gray-900">
+            E-SHOP ADMIN
+        </h1>
+
+        <p class="mb-8 text-center text-gray-500">
+            Sign in to manage your store
+        </p>
+
+        <form asp-action="Login" method="post" class="space-y-5">
+            @Html.AntiForgeryToken()
+
+            <input type="hidden" name="returnUrl"
+                   value="@ViewData["ReturnUrl"]" />
+
+            <div asp-validation-summary="ModelOnly"
+                 class="text-sm text-red-600"></div>
+
+            <div>
+                <label asp-for="Email"
+                       class="mb-2 block font-semibold text-gray-700">
+                    Email Address
+                </label>
+
+                <input asp-for="Email"
+                       class="w-full rounded-lg border border-gray-300 px-4 py-3 outline-none focus:border-orange-500" />
+
+                <span asp-validation-for="Email"
+                      class="text-sm text-red-600"></span>
+            </div>
+
+            <div>
+                <label asp-for="Password"
+                       class="mb-2 block font-semibold text-gray-700">
+                    Password
+                </label>
+
+                <input asp-for="Password"
+                       class="w-full rounded-lg border border-gray-300 px-4 py-3 outline-none focus:border-orange-500" />
+
+                <span asp-validation-for="Password"
+                      class="text-sm text-red-600"></span>
+            </div>
+
+            <label class="flex items-center gap-2 text-gray-600">
+                <input asp-for="RememberMe" type="checkbox"
+                       class="rounded" />
+                Remember me
+            </label>
+
+            <button type="submit"
+                    class="w-full rounded-lg bg-orange-600 py-3 font-bold text-white hover:bg-orange-700">
+                Login
+            </button>
+        </form>
+
+    </div>
+</div>

@@ -1,0 +1,172 @@
+﻿@model IEnumerable<EShop.Models.Order>
+
+@{
+    ViewData["Title"] = "Admin Dashboard";
+    var allOrders = Model.ToList();
+}
+
+<div class="mx-auto max-w-7xl px-4 py-10">
+
+    <div class="mb-8 flex flex-wrap items-center justify-between gap-4">
+        <div>
+            <h1 class="text-3xl font-bold text-gray-900">
+                Admin Dashboard
+            </h1>
+            <p class="mt-2 text-gray-500">
+                Manage your E-Shop orders.
+            </p>
+        </div>
+
+        <form asp-controller="Account"
+              asp-action="Logout"
+              method="post">
+            @Html.AntiForgeryToken()
+
+            <a asp-controller="Admin"
+               asp-action="Analytics"
+               class="rounded-lg bg-orange-600 px-5  py-3 font-semibold text-white hover:bg-orange-700">
+                Store Analytics
+            </a>
+            <button type="submit"
+                    class="rounded-lg bg-red-900 px-4 py-3 font-semibold text-white hover:bg-gray-700">
+                Logout
+            </button>
+
+        </form>
+    </div>
+
+    <div class="mb-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+
+        <div class="rounded-xl bg-white p-6 shadow">
+            <p class="text-gray-500">Orders Found</p>
+            <h2 class="mt-2 text-3xl font-bold">@allOrders.Count</h2>
+        </div>
+
+        <div class="rounded-xl bg-white p-6 shadow">
+            <p class="text-gray-500">Pending</p>
+            <h2 class="mt-2 text-3xl font-bold text-yellow-600">
+                @allOrders.Count(o => o.Status == "Pending" ||
+                    o.Status == "Awaiting WhatsApp Confirmation")
+            </h2>
+        </div>
+
+        <div class="rounded-xl bg-white p-6 shadow">
+            <p class="text-gray-500">Processing</p>
+            <h2 class="mt-2 text-3xl font-bold text-blue-600">
+                @allOrders.Count(o => o.Status == "Processing")
+            </h2>
+        </div>
+
+        <div class="rounded-xl bg-white p-6 shadow">
+            <p class="text-gray-500">Stock Issues</p>
+            <h2 class="mt-2 text-3xl font-bold text-red-600">
+                @allOrders.Count(o => o.Status == "Stock Issue")
+            </h2>
+        </div>
+
+    </div>
+
+    <form method="get" asp-action="Index"
+          class="mb-6 grid gap-3 rounded-xl bg-white p-5 shadow md:grid-cols-4">
+
+        <input type="text"
+               name="search"
+               value="@ViewBag.Search"
+               placeholder="Search order, customer, email..."
+               class="rounded-lg border border-gray-300 px-4 py-3" />
+
+        <select name="status"
+                class="rounded-lg border border-gray-300 px-4 py-3">
+            <option value="">All Order Statuses</option>
+            <option value="Pending">Pending</option>
+            <option value="Awaiting WhatsApp Confirmation">Awaiting WhatsApp Confirmation</option>
+            <option value="Processing">Processing</option>
+            <option value="Shipped">Shipped</option>
+            <option value="Delivered">Delivered</option>
+            <option value="Cancelled">Cancelled</option>
+            <option value="Stock Issue">Stock Issue</option>
+        </select>
+
+        <select name="paymentStatus"
+                class="rounded-lg border border-gray-300 px-4 py-3">
+            <option value="">All Payment Statuses</option>
+            <option value="Pending">Pending</option>
+            <option value="Paid">Paid</option>
+        </select>
+
+        <button type="submit"
+                class="rounded-lg bg-orange-600 px-5 py-3 font-bold text-white hover:bg-orange-700">
+            Search Orders
+        </button>
+
+    </form>
+
+    <div class="overflow-x-auto rounded-xl bg-white shadow">
+        <table class="w-full text-left">
+            <thead class="bg-gray-100 text-sm uppercase text-gray-600">
+                <tr>
+                    <th class="p-4">Order</th>
+                    <th class="p-4">Customer</th>
+                    <th class="p-4">Total</th>
+                    <th class="p-4">Payment</th>
+                    <th class="p-4">Status</th>
+                    <th class="p-4">Date</th>
+                    <th class="p-4">Action</th>
+                </tr>
+            </thead>
+
+            <tbody class="divide-y">
+                @foreach (var order in allOrders)
+                {
+                    <tr>
+                        <td class="p-4 font-semibold">
+                            @order.OrderNumber
+                        </td>
+
+                        <td class="p-4">
+                            @order.CustomerName
+                        </td>
+
+                        <td class="p-4">
+                            ₦@order.TotalAmount.ToString("N2")
+                        </td>
+
+                        <td class="p-4">
+                            @order.PaymentMethod
+                            <p class="text-xs text-gray-500">
+                                @order.PaymentStatus
+                            </p>
+                        </td>
+
+                        <td class="p-4">
+                            @order.Status
+                        </td>
+
+                        <td class="p-4">
+                            @order.OrderDate.ToLocalTime().ToString("dd MMM yyyy")
+                        </td>
+
+                        <td class="p-4">
+                            <a asp-action="Details"
+                               asp-route-id="@order.Id"
+                               class="font-semibold text-orange-600 hover:underline">
+                                View Order
+                            </a>
+                        </td>
+                    </tr>
+                }
+
+                @if (!allOrders.Any())
+                {
+                    <tr>
+                        <td colspan="7"
+                            class="p-8 text-center text-gray-500">
+                            No matching orders found.
+                        </td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+
+</div>

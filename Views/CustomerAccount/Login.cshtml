@@ -1,0 +1,72 @@
+﻿
+@{
+    ViewData["Title"] = "Customer Login";
+}
+
+<div class="flex min-h-[80vh] items-center justify-center bg-gray-50 px-4 py-12">
+    <div class="w-full max-w-md rounded-2xl bg-white p-8 shadow-lg">
+
+        <div class="mb-8 text-center">
+            <h1 class="text-3xl font-extrabold text-gray-900">
+                Welcome Back
+            </h1>
+
+            <p class="mt-2 text-gray-500">
+                Login to your E-Shop account.
+            </p>
+        </div>
+
+        <div asp-validation-summary="All"
+             class="mb-5 text-sm text-red-600">
+        </div>
+
+        <form asp-controller="CustomerAccount"
+              asp-action="Login"
+              method="post"
+              class="space-y-5">
+
+            @Html.AntiForgeryToken()
+
+            <div>
+                <label class="mb-2 block font-semibold text-gray-700">
+                    Email Address
+                </label>
+
+                <input name="email"
+                       type="email"
+                       required
+                       placeholder="Enter your email"
+                       class="w-full rounded-lg border border-gray-300 px-4 py-3 outline-none focus:border-orange-500" />
+            </div>
+
+            <div>
+                <label class="mb-2 block font-semibold text-gray-700">
+                    Password
+                </label>
+
+                <input name="password"
+                       type="password"
+                       required
+                       placeholder="Enter your password"
+                       class="w-full rounded-lg border border-gray-300 px-4 py-3 outline-none focus:border-orange-500" />
+            </div>
+
+            <button type="submit"
+                    class="w-full rounded-lg bg-orange-600 py-3 font-bold text-white transition hover:bg-orange-700">
+                Login
+            </button>
+
+        </form>
+
+        <p class="mt-6 text-center text-sm text-gray-600">
+            Don't have an account?
+
+            <a asp-controller="CustomerAccount"
+               asp-action="Register"
+               class="font-bold text-orange-600 hover:text-orange-700">
+                Create Account
+            </a>
+        </p>
+
+    </div>
+</div>

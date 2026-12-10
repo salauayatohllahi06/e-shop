@@ -1,0 +1,147 @@
+﻿@model EShop.Models.Product
+
+@{
+    ViewData["Title"] = "Add Product";
+}
+
+<div class="min-h-screen bg-gray-50 px-6 py-10">
+
+    <div class="mx-auto max-w-3xl">
+
+        <div class="mb-8">
+            <h1 class="text-3xl font-bold text-gray-900">
+                Add New Product
+            </h1>
+
+            <p class="mt-2 text-gray-500">
+                Enter the details of the product you want to add.
+            </p>
+        </div>
+
+        <div class="rounded-xl border border-gray-200 bg-white p-8 shadow-sm">
+
+            <form asp-action="Create"
+                  method="post"
+                  enctype="multipart/form-data">
+                <div asp-validation-summary="ModelOnly"
+                     class="mb-4 text-sm text-red-600">
+                </div>
+
+                <div class="mb-5">
+                    <label asp-for="Name"
+                           class="mb-2 block font-medium text-gray-700">
+                        Product Name
+                    </label>
+
+                    <input asp-for="Name"
+                           class="w-full rounded-lg border border-gray-300 px-4 py-3 outline-none focus:border-orange-500" />
+
+                    <span asp-validation-for="Name"
+                          class="text-sm text-red-600"></span>
+                </div>
+
+                <div class="mb-5">
+                    <label asp-for="Description"
+                           class="mb-2 block font-medium text-gray-700">
+                        Description
+                    </label>
+
+                    <textarea asp-for="Description"
+                              rows="4"
+                              class="w-full rounded-lg border border-gray-300 px-4 py-3 outline-none focus:border-orange-500"></textarea>
+
+                    <span asp-validation-for="Description"
+                          class="text-sm text-red-600"></span>
+                </div>
+
+                <div class="mb-5">
+                    <label asp-for="Price"
+                           class="mb-2 block font-medium text-gray-700">
+                        Price (₦)
+                    </label>
+
+                    <input asp-for="Price"
+                           type="number"
+                           step="0.01"
+                           min="0"
+                           class="w-full rounded-lg border border-gray-300 px-4 py-3 outline-none focus:border-orange-500" />
+
+                    <span asp-validation-for="Price"
+                          class="text-sm text-red-600"></span>
+                </div>
+
+                <div class="mb-4">
+                    <label asp-for="CategoryId"
+                           class="block font-semibold mb-2">
+                        Category
+                    </label>
+
+                    <select asp-for="CategoryId"
+                            asp-items="ViewBag.CategoryOptions"
+                            class="w-full border border-gray-300 rounded-lg p-3">
+                        <option value="">Select a category</option>
+                    </select>
+
+                    <span asp-validation-for="CategoryId"
+                          class="text-red-500 text-sm"></span>
+                </div>
+                <div class="mb-6">
+
+                    <label class="mb-2 block font-semibold text-gray-800">
+                        Product Image
+                    </label>
+
+                    <input type="file"
+                           name="imageFile"
+                           accept="image/png,image/jpeg,image/webp"
+                           required
+                           class="block w-full rounded-xl border border-gray-200 bg-gray-50 p-3 text-sm file:mr-4 file:rounded-lg file:border-0 file:bg-orange-600 file:px-4 file:py-2 file:font-semibold file:text-white hover:file:bg-orange-700" />
+
+                    <span asp-validation-for="ImageUrl"
+                          class="mt-2 block text-sm text-red-500"></span>
+
+                    <p class="mt-2 text-xs text-gray-500">
+                        JPG, PNG or WEBP. Maximum size: 5MB.
+                    </p>
+
+                </div>
+                <div class="mb-8">
+                    <label asp-for="Stock"
+                           class="mb-2 block font-medium text-gray-700">
+                        Available Stock
+                    </label>
+
+                    <input asp-for="Stock"
+                           type="number"
+                           min="0"
+                           class="w-full rounded-lg border border-gray-300 px-4 py-3 outline-none focus:border-orange-500" />
+
+                    <span asp-validation-for="Stock"
+                          class="text-sm text-red-600"></span>
+                </div>
+
+                <div class="flex items-center gap-4">
+
+                    <button type="submit"
+                            class="rounded-lg bg-orange-600 px-6 py-3 font-semibold text-white hover:bg-orange-700">
+                        Save Product
+                    </button>
+
+                    <a asp-action="Index"
+                       class="rounded-lg border border-gray-300 px-6 py-3 text-gray-700 hover:bg-gray-100">
+                        Cancel
+                    </a>
+
+                </div>
+
+            </form>
+
+        </div>
+
+    </div>
+
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

@@ -1,0 +1,216 @@
+﻿@model EShop.Models.CheckoutViewModel
+
+@{
+    ViewData["Title"] = "Checkout";
+    var total = Model.CartItems.Sum(x => x.Price * x.Quantity);
+}
+
+<section class="min-h-screen bg-gray-50 px-4 py-12 sm:px-6">
+    <div class="mx-auto max-w-7xl">
+
+        <h1 class="text-3xl font-bold text-gray-900 sm:text-4xl">
+            Checkout
+        </h1>
+
+        <p class="mt-2 text-gray-500">
+            Enter your delivery details and choose how you want to pay.
+        </p>
+
+        <form asp-controller="Order"
+              asp-action="Checkout"
+              method="post"
+              class="mt-10 grid gap-8 lg:grid-cols-3">
+
+            @Html.AntiForgeryToken()
+
+            <div class="rounded-2xl bg-white p-6 shadow-sm sm:p-8 lg:col-span-2">
+
+                <div asp-validation-summary="ModelOnly"
+                     class="mb-5 text-sm text-red-600">
+                </div>
+
+                <h2 class="text-xl font-bold text-gray-900">
+                    Delivery Information
+                </h2>
+
+                <div class="mt-6 grid gap-5 sm:grid-cols-2">
+
+                    <div class="sm:col-span-2">
+                        <label asp-for="CustomerName"
+                               class="mb-2 block font-semibold text-gray-700">
+                            Full Name
+                        </label>
+                        <input asp-for="CustomerName"
+                               class="w-full rounded-lg border border-gray-300 px-4 py-3 outline-none focus:border-orange-500" />
+                        <span asp-validation-for="CustomerName"
+                              class="text-sm text-red-600"></span>
+                    </div>
+
+                    <div>
+                        <label asp-for="Email"
+                               class="mb-2 block font-semibold text-gray-700">
+                            Email Address
+                        </label>
+                        <input asp-for="Email"
+                               type="email"
+                               class="w-full rounded-lg border border-gray-300 px-4 py-3 outline-none focus:border-orange-500" />
+                        <span asp-validation-for="Email"
+                              class="text-sm text-red-600"></span>
+                    </div>
+
+                    <div>
+                        <label asp-for="PhoneNumber"
+                               class="mb-2 block font-semibold text-gray-700">
+                            Phone Number
+                        </label>
+                        <input asp-for="PhoneNumber"
+                               type="tel"
+                               class="w-full rounded-lg border border-gray-300 px-4 py-3 outline-none focus:border-orange-500" />
+                        <span asp-validation-for="PhoneNumber"
+                              class="text-sm text-red-600"></span>
+                    </div>
+
+                    <div class="sm:col-span-2">
+                        <label asp-for="DeliveryAddress"
+                               class="mb-2 block font-semibold text-gray-700">
+                            Delivery Address
+                        </label>
+                        <textarea asp-for="DeliveryAddress"
+                                  rows="3"
+                                  class="w-full rounded-lg border border-gray-300 px-4 py-3 outline-none focus:border-orange-500"></textarea>
+                        <span asp-validation-for="DeliveryAddress"
+                              class="text-sm text-red-600"></span>
+                    </div>
+
+                    <div class="sm:col-span-2">
+                        <label asp-for="City"
+                               class="mb-2 block font-semibold text-gray-700">
+                            City
+                        </label>
+                        <input asp-for="City"
+                               class="w-full rounded-lg border border-gray-300 px-4 py-3 outline-none focus:border-orange-500" />
+                        <span asp-validation-for="City"
+                              class="text-sm text-red-600"></span>
+                    </div>
+
+                </div>
+
+                <div class="mt-10 border-t border-gray-200 pt-8">
+
+                    <h2 class="text-xl font-bold text-gray-900">
+                        Choose Payment Method
+                    </h2>
+
+                    <p class="mt-2 text-sm text-gray-500">
+                        Select how you would like to complete your order.
+                    </p>
+
+                    <div class="mt-5 grid gap-4 sm:grid-cols-2">
+
+                        <label class="flex cursor-pointer items-start gap-3 rounded-xl border border-gray-200 p-5 transition hover:border-orange-500 has-[:checked]:border-orange-500 has-[:checked]:bg-orange-50">
+
+                            <input asp-for="PaymentMethod"
+                                   type="radio"
+                                   value="Paystack"
+                                   class="mt-1 accent-orange-600" />
+
+                            <span>
+                                <span class="block font-bold text-gray-900">
+                                    Pay with Paystack
+                                </span>
+                                <span class="mt-1 block text-sm text-gray-500">
+                                    Pay securely online using available payment options.
+                                </span>
+                            </span>
+                        </label>
+
+                        <label class="flex cursor-pointer items-start gap-3 rounded-xl border border-gray-200 p-5 transition hover:border-green-500 has-[:checked]:border-green-500 has-[:checked]:bg-green-50">
+
+                            <input asp-for="PaymentMethod"
+                                   type="radio"
+                                   value="WhatsApp"
+                                   class="mt-1 accent-green-600" />
+
+                            <span>
+                                <span class="block font-bold text-gray-900">
+                                    Order through WhatsApp
+                                </span>
+                                <span class="mt-1 block text-sm text-gray-500">
+                                    Send your order to us and confirm it through WhatsApp.
+                                </span>
+                            </span>
+                        </label>
+
+                    </div>
+
+                    <span asp-validation-for="PaymentMethod"
+                          class="mt-2 block text-sm text-red-600"></span>
+                </div>
+
+            </div>
+
+            <div class="h-fit rounded-2xl bg-white p-6 shadow-sm">
+
+                <h2 class="text-xl font-bold text-gray-900">
+                    Your Order
+                </h2>
+
+                <div class="mt-6 space-y-5">
+
+                    @foreach (var item in Model.CartItems)
+                    {
+                        <div class="flex items-center gap-3">
+
+                            <img src="@item.ImageUrl"
+                                 alt="@item.Name"
+                                 class="h-16 w-16 rounded-lg object-cover" />
+
+                            <div class="min-w-0 flex-1">
+                                <h3 class="truncate font-semibold text-gray-900">
+                                    @item.Name
+                                </h3>
+
+                                <p class="text-sm text-gray-500">
+                                    Quantity: @item.Quantity
+                                </p>
+                            </div>
+
+                            <span class="text-sm font-semibold text-gray-900">
+                                ₦@((item.Price * item.Quantity).ToString("N2"))
+                            </span>
+
+                        </div>
+                    }
+
+                </div>
+
+                <div class="mt-6 border-t border-gray-200 pt-5">
+                    <div class="flex justify-between text-lg font-bold">
+                        <span>Total</span>
+                        <span class="text-orange-600">
+                            ₦@total.ToString("N2")
+                        </span>
+                    </div>
+                </div>
+
+                <button type="submit"
+                        class="mt-8 w-full rounded-lg bg-orange-600 px-6 py-4 font-bold text-white transition hover:bg-orange-700">
+                    Continue to Payment
+                </button>
+
+                <a asp-controller="Cart"
+                   asp-action="Index"
+                   class="mt-4 block text-center font-semibold text-gray-500 hover:text-orange-600">
+                    Back to Cart
+                </a>
+
+            </div>
+
+        </form>
+
+    </div>
+</section>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

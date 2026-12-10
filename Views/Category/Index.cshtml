@@ -1,0 +1,143 @@
+﻿@model IEnumerable<EShop.Models.Category>
+
+@{
+    ViewData["Title"] = "Categories";
+    bool isAdmin = User.IsInRole("Admin");
+}
+
+<div class="min-h-screen bg-gray-50 px-6 py-10">
+
+    <div class="mx-auto max-w-7xl">
+
+        <!-- HEADER -->
+        <div class="mb-8 flex flex-wrap items-center justify-between gap-4">
+
+            <div>
+                <h1 class="text-3xl font-bold text-gray-900">
+                    Shop by Category
+                </h1>
+
+                <p class="mt-2 text-gray-500">
+                    Explore our products by category.
+                </p>
+            </div>
+
+            @if (isAdmin)
+            {
+                <a asp-action="Create"
+                   class="rounded-lg bg-orange-600 px-5 py-3 font-semibold text-white hover:bg-orange-700">
+                    + Add Category
+                </a>
+            }
+
+        </div>
+
+        <!-- NOTIFICATIONS -->
+        @if (TempData["Success"] != null)
+        {
+            <div class="mb-6 rounded-lg bg-green-100 p-4 text-green-700">
+                @TempData["Success"]
+            </div>
+        }
+
+        @if (TempData["Error"] != null)
+        {
+            <div class="mb-6 rounded-lg bg-red-100 p-4 text-red-700">
+                @TempData["Error"]
+            </div>
+        }
+
+        @if (!Model.Any())
+        {
+            <div class="rounded-xl border border-gray-200 bg-white p-12 text-center">
+
+                <h2 class="text-xl font-semibold text-gray-800">
+                    No categories available
+                </h2>
+
+                <p class="mt-2 text-gray-500">
+                    Please check back later.
+                </p>
+
+                @if (isAdmin)
+                {
+                    <a asp-action="Create"
+                       class="mt-5 inline-block rounded-lg bg-orange-600 px-5 py-3 text-white hover:bg-orange-700">
+                        Create Category
+                    </a>
+                }
+
+            </div>
+        }
+        else
+        {
+            <!-- CATEGORY CARDS -->
+            <div class="grid grid-cols-2 gap-6 sm:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5">
+                @foreach (var category in Model)
+                {
+                    <div class="overflow-hidden rounded-2xl border border-gray-200 bg-white shadow-sm transition duration-300 hover:-translate-y-1 hover:shadow-lg">
+
+                        <a asp-controller="Product"
+                           asp-action="Index"
+                           asp-route-category="@category.Name">
+
+                            @if (!string.IsNullOrWhiteSpace(category.ImageUrl))
+                            {
+                                <img src="@category.ImageUrl"
+                                     alt="@category.Name"
+                                     class="h-52 w-full object-cover"
+                                     loading="lazy" />
+                            }
+                            else
+                            {
+                                <div class="flex h-52 items-center justify-center bg-gray-100 text-gray-400">
+                                    No Image
+                                </div>
+                            }
+
+                            <div class="p-5">
+
+                                <h2 class="text-xl font-bold text-gray-900">
+                                    @category.Name
+                                </h2>
+
+                                <p class="mt-2 line-clamp-2 text-sm text-gray-500">
+                                    @category.Description
+                                </p>
+
+                                <p class="mt-4 text-sm font-semibold text-orange-600">
+                                    Explore Category →
+                                </p>
+
+                            </div>
+
+                        </a>
+
+                        @if (isAdmin)
+                        {
+                            <div class="flex gap-5 border-t border-gray-100 px-5 py-4">
+
+                                <a asp-action="Edit"
+                                   asp-route-id="@category.Id"
+                                   class="text-sm font-medium text-blue-600 hover:underline">
+                                    Edit
+                                </a>
+
+                                <a asp-action="Delete"
+                                   asp-route-id="@category.Id"
+                                   class="text-sm font-medium text-red-600 hover:underline">
+                                    Delete
+                                </a>
+
+                            </div>
+                        }
+
+                    </div>
+                }
+
+            </div>
+        }
+
+    </div>
+
+</div>
