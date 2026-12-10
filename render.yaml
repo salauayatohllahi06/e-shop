@@ -12,8 +12,6 @@ services:
         value: "10000"
       - key: ASPNETCORE_FORWARDEDHEADERS_ENABLED
         value: "true"
-      - key: Database__Initialize
-        value: "true"
       - key: DATABASE_URL
         sync: false
       - key: Admin__Email
